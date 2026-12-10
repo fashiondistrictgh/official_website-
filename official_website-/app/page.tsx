@@ -1,15 +1,19 @@
-import AboutUs from "./components/AboutUs";
-import DownloadAppSection from "./components/DownloadAppSection";
-import GallerySection from "./components/GallerySection";
+import About from "./components/About";
+import AppSection from "./components/AppSection";
+import Collection from "./components/Collection";
 import Hero from "./components/Hero";
+import Marquee from "./components/Marquee";
+import Quality from "./components/Quality";
 
-export default function Page() {
+export default function Home() {
   return (
-    <main className="min-h-screen bg-ivory">
+    <>
       <Hero />
-      <GallerySection />
-      <DownloadAppSection />
-      <AboutUs />
-    </main>
+      <Marquee />
+      <Collection />
+      <Quality />
+      <About />
+      <AppSection />
+    </>
   );
 }
