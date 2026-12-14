@@ -25,7 +25,7 @@ export default function Footer() {
   return (
     <footer className="bg-ink text-ivory">
       <div className="mx-auto max-w-content px-6 py-16 lg:px-10 lg:py-20">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
           <div className="max-w-sm">
             <Link href="/" aria-label="The Fashion District — home">
@@ -45,6 +45,25 @@ export default function Footer() {
             <ul className="mt-6 space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm font-light text-ivory/70 transition-colors hover:text-ivory"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Legal */}
+          <div>
+            <h3 className="text-xs font-medium uppercase tracking-editorial text-brass-soft">
+              Legal
+            </h3>
+            <ul className="mt-6 space-y-3">
+              {legalLinks.map((link) => (
+                <li key={link.href}>
                   <Link
                     href={link.href}
                     className="text-sm font-light text-ivory/70 transition-colors hover:text-ivory"
@@ -76,19 +95,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center gap-4 border-t border-ivory/10 pt-8 text-xs tracking-wide text-ivory/40 md:flex-row md:justify-between">
-          <p>© {new Date().getFullYear()} TFD — The Fashion District. All rights reserved.</p>
-          <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            {legalLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="text-ivory/60 transition-colors hover:text-ivory"
-              >
-                {link.label}
-              </Link>
-            ))}
-          </nav>
+        <div className="mt-16 border-t border-ivory/10 pt-8 text-center text-xs tracking-wide text-ivory/40">
+          © {new Date().getFullYear()} TFD — The Fashion District. All rights reserved.
         </div>
       </div>
     </footer>

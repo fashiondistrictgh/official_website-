@@ -84,7 +84,7 @@ export default function GallerySection() {
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, ease, delay: i * 0.08 }}
               viewport={{ once: true, margin: "-60px" }}
-              className="group relative aspect-square overflow-hidden"
+              className="group relative aspect-[3/4] overflow-hidden"
             >
               <Image
                 src={src}

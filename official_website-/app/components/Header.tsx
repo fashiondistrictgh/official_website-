@@ -6,6 +6,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 
+const navLinks = [
+  { label: "Collection", href: "/#collection" },
+  { label: "About Us", href: "/#about" },
+  { label: "Contact Us", href: "/contact-us" },
+];
+
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -44,12 +50,15 @@ export default function Header() {
 
         {/* Desktop nav */}
         <nav className="hidden items-center gap-10 md:flex">
-          <Link
-            href="/contact-us"
-            className="text-xs font-medium uppercase tracking-wide text-ivory transition-colors duration-300 hover:text-brass"
-          >
-            Contact Us
-          </Link>
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="text-xs font-medium uppercase tracking-wide text-ivory transition-colors duration-300 hover:text-brass"
+            >
+              {link.label}
+            </Link>
+          ))}
           <Link
             href="/#download-app"
             className="btn-line border-current text-xs text-ivory"
@@ -72,17 +81,20 @@ export default function Header() {
       {/* Mobile menu */}
       <div
         className={`overflow-hidden border-t border-ivory/10 bg-ink md:hidden transition-[max-height] duration-500 ease-editorial ${
-          isOpen ? "max-h-60" : "max-h-0 border-t-0"
+          isOpen ? "max-h-96" : "max-h-0 border-t-0"
         }`}
       >
         <nav className="flex flex-col gap-1 px-6 py-4">
-          <Link
-            href="/contact-us"
-            className="py-3 text-sm font-medium uppercase tracking-wide text-ivory hover:text-brass"
-            onClick={() => setIsOpen(false)}
-          >
-            Contact Us
-          </Link>
+          {navLinks.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="py-3 text-sm font-medium uppercase tracking-wide text-ivory hover:text-brass"
+              onClick={() => setIsOpen(false)}
+            >
+              {link.label}
+            </Link>
+          ))}
           <Link
             href="/#download-app"
             className="py-3 text-sm font-medium uppercase tracking-wide text-brass"
