@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import LegalPage, { type LegalSection } from "../components/LegalPage";
-import { Reveal } from "../components/motion";
 
 export const metadata: Metadata = {
   title: "Return & Cancellation Policy",
@@ -99,12 +98,7 @@ const sections: LegalSection[] = [
 export default function ReturnPolicyPage() {
   return (
     <LegalPage
-      title={[
-        "Return &",
-        <em key="c" className="italic text-gold-deep">
-          Cancellation Policy
-        </em>,
-      ]}
+      title="Return & Cancellation Policy"
       intro={
         <p>
           Each seller on The Fashion District chooses one of three return options for
@@ -113,21 +107,21 @@ export default function ReturnPolicyPage() {
       }
       summary={
         <div className="grid gap-10 lg:grid-cols-12">
-          <Reveal className="lg:col-span-3">
-            <p className="eyebrow text-stone">At a glance</p>
-            <p className="mt-4 font-display text-[4.5rem] leading-none">48h</p>
-            <p className="mt-3 max-w-[16rem] text-[14px] leading-relaxed text-stone">
+          <div className="lg:col-span-3">
+            <span className="eyebrow">At a glance</span>
+            <p className="mt-4 display text-7xl text-ink">48h</p>
+            <p className="mt-3 max-w-[16rem] text-[14px] leading-relaxed text-ink-muted">
               to start a return, counted from delivery. Orders cannot be cancelled or
               edited once placed.
             </p>
-          </Reveal>
+          </div>
           <div className="grid gap-px overflow-hidden rounded-sm border border-ink/10 bg-ink/10 sm:grid-cols-3 lg:col-span-9">
             {tiers.map((t, i) => (
-              <Reveal key={t.name} delay={i * 0.08} className="bg-paper p-7 lg:p-8">
-                <p className="eyebrow text-gold-deep">Option 0{i + 1}</p>
-                <h2 className="mt-4 font-display text-[1.7rem] leading-tight">{t.name}</h2>
-                <p className="mt-3 text-[14.5px] leading-relaxed text-stone">{t.text}</p>
-              </Reveal>
+              <div key={t.name} className="bg-ivory p-7 lg:p-8">
+                <p className="text-xs font-medium uppercase tracking-editorial text-brass">Option 0{i + 1}</p>
+                <h2 className="mt-4 display text-2xl text-ink">{t.name}</h2>
+                <p className="mt-3 text-[14.5px] leading-relaxed text-ink-muted">{t.text}</p>
+              </div>
             ))}
           </div>
         </div>

@@ -42,7 +42,7 @@ const sections: LegalSection[] = [
           Policy, Promo Terms and Conditions, and all other SunVision policies found at{" "}
           <Platform />, each of which is expressly incorporated by reference herein
         </p>
-        <div className="my-10 border-l-2 border-gold bg-ivory px-6 py-6 sm:px-8">
+        <div className="my-10 border-l-2 border-brass bg-ivory-deep/60 px-6 py-6 sm:px-8">
           <p className="!mb-0 !text-[14px] !leading-[1.8]">
             <strong>
               IMPORTANT NOTICE: THESE TERMS CONTAIN A MANDATORY ARBITRATION AGREEMENT,
@@ -543,12 +543,7 @@ const sections: LegalSection[] = [
 export default function TermsPage() {
   return (
     <LegalPage
-      title={[
-        "Terms of",
-        <em key="s" className="italic text-gold-deep">
-          Service
-        </em>,
-      ]}
+      title="Terms of Service"
       meta="Effective October 31, 2026"
       intro={
         <p>

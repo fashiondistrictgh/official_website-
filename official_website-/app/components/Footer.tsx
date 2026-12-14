@@ -1,119 +1,95 @@
+import { Facebook, Instagram, Twitter } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { FaFacebookF, FaInstagram, FaTiktok, FaXTwitter } from "react-icons/fa6";
-import { AccraTime, BackToTop, GiantWordmark } from "./FooterParts";
-import { legalNav, site } from "../lib/site";
 
-const explore = [
+const quickLinks = [
   { label: "Home", href: "/" },
-  { label: "The Collection", href: "/#collection" },
-  { label: "Quality", href: "/#quality" },
   { label: "About Us", href: "/#about" },
+  { label: "Collection", href: "/#collection" },
   { label: "Get the App", href: "/#download-app" },
+  { label: "Contact", href: "/contact-us" },
 ];
 
-const help = [{ label: "Contact Us", href: "/contact-us" }, ...legalNav];
+const legalLinks = [
+  { label: "Terms of Service", href: "/terms" },
+  { label: "Return & Cancellation Policy", href: "/return-policy" },
+];
 
 const socials = [
-  { label: "Instagram", href: site.socials.instagram, Icon: FaInstagram },
-  { label: "Facebook", href: site.socials.facebook, Icon: FaFacebookF },
-  { label: "X", href: site.socials.x, Icon: FaXTwitter },
-  { label: "TikTok", href: site.socials.tiktok, Icon: FaTiktok },
-].filter((s) => s.href);
-
-function Column({ title, links }: { title: string; links: { label: string; href: string }[] }) {
-  return (
-    <div>
-      <h2 className="eyebrow text-paper/40">{title}</h2>
-      <ul className="mt-6 space-y-3">
-        {links.map((l) => (
-          <li key={l.href}>
-            <Link
-              href={l.href}
-              className="group inline-flex items-center text-[15px] text-paper/75 transition-colors duration-300 hover:text-paper"
-            >
-              <span className="h-px w-0 bg-gold transition-all duration-500 group-hover:mr-2 group-hover:w-4" />
-              {l.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
+  { label: "Facebook", href: "#", Icon: Facebook },
+  { label: "Instagram", href: "#", Icon: Instagram },
+  { label: "Twitter", href: "#", Icon: Twitter },
+];
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-ink text-paper">
-      {/* Directory. */}
-      <div className="container-x border-t border-paper/10 pt-20 lg:pt-28">
-        <div className="grid gap-14 lg:grid-cols-12">
-          <div className="space-y-8 lg:col-span-4">
-            <Link href="/" aria-label="The Fashion District, home" className="inline-block">
-              <Image
-                src="/brand/tfd-logo.png"
-                alt="The Fashion District"
-                width={385}
-                height={321}
-                className="h-20 w-auto"
-              />
+    <footer className="bg-ink text-ivory">
+      <div className="mx-auto max-w-content px-6 py-16 lg:px-10 lg:py-20">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
+          {/* Brand */}
+          <div className="max-w-sm">
+            <Link href="/" aria-label="The Fashion District — home">
+              <Image width={120} height={60} src="/tfdlogo.png" alt="The Fashion District" className="h-14 w-auto" />
             </Link>
-            <p className="max-w-xs text-[15px] leading-relaxed text-paper/55">
+            <p className="mt-6 text-sm font-light leading-relaxed text-ivory/60">
               Your gateway to the latest trends, timeless designs, and the vibrant
               culture of fashion.
             </p>
-            <AccraTime />
           </div>
 
-          <div className="grid grid-cols-2 gap-12 sm:grid-cols-3 lg:col-span-8">
-            <Column title="Explore" links={explore} />
-            <Column title="Help" links={help} />
-            <div className="col-span-2 sm:col-span-1">
-              <h2 className="eyebrow text-paper/40">Visit</h2>
-              <address className="mt-6 space-y-3 text-[15px] not-italic text-paper/75">
-                <p>{site.location}</p>
-                <p>
-                  <a href={site.phoneHref} className="link-line hover:text-paper">
-                    {site.phoneDisplay}
-                  </a>
-                </p>
-                <p>
-                  <a href={`mailto:${site.email}`} className="link-line break-all hover:text-paper">
-                    {site.email}
-                  </a>
-                </p>
-              </address>
-              {socials.length > 0 && (
-                <div className="mt-8 flex gap-3">
-                  {socials.map(({ label, href, Icon }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={label}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-paper/20 text-paper/80 transition-colors hover:border-paper hover:bg-paper hover:text-ink"
-                    >
-                      <Icon className="h-4 w-4" />
-                    </a>
-                  ))}
-                </div>
-              )}
+          {/* Quick links */}
+          <div>
+            <h3 className="text-xs font-medium uppercase tracking-editorial text-brass-soft">
+              Quick Links
+            </h3>
+            <ul className="mt-6 space-y-3">
+              {quickLinks.map((link) => (
+                <li key={link.label}>
+                  <Link
+                    href={link.href}
+                    className="text-sm font-light text-ivory/70 transition-colors hover:text-ivory"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Social */}
+          <div>
+            <h3 className="text-xs font-medium uppercase tracking-editorial text-brass-soft">
+              Follow Us
+            </h3>
+            <div className="mt-6 flex gap-4">
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  aria-label={label}
+                  className="flex h-11 w-11 items-center justify-center border border-ivory/15 text-ivory/70 transition-all duration-300 hover:border-brass hover:text-brass"
+                >
+                  <Icon size={18} />
+                </a>
+              ))}
             </div>
           </div>
         </div>
-      </div>
 
-      <div className="mt-20 lg:mt-28">
-        <GiantWordmark />
-      </div>
-
-      <div className="container-x flex flex-col gap-5 border-t border-paper/10 py-7 text-[12px] text-paper/45 sm:flex-row sm:items-center sm:justify-between">
-        <p>
-          © {new Date().getFullYear()} {site.name}. All rights reserved. Operated by{" "}
-          {site.company}.
-        </p>
-        <BackToTop />
+        <div className="mt-16 flex flex-col items-center gap-4 border-t border-ivory/10 pt-8 text-xs tracking-wide text-ivory/40 md:flex-row md:justify-between">
+          <p>© {new Date().getFullYear()} TFD — The Fashion District. All rights reserved.</p>
+          <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-6 gap-y-2">
+            {legalLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="text-ivory/60 transition-colors hover:text-ivory"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
     </footer>
   );

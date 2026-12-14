@@ -2,95 +2,70 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 84px;
-    -webkit-text-size-adjust: 100%;
-  }
+:root {
+  --background: #f7f3ec;
+  --foreground: #16130f;
+}
 
+@layer base {
   body {
-    @apply bg-paper font-sans text-ink antialiased;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  /* Headings: Poppins Medium, accent words in Poppins Light Italic. */
-  .font-display {
-    font-weight: 500;
-  }
-  .font-display em {
-    font-weight: 300;
-  }
-
   ::selection {
-    @apply bg-ink text-paper;
-  }
-
-  :focus-visible {
-    outline: 2px solid theme("colors.gold.DEFAULT");
-    outline-offset: 3px;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    .animate-marquee,
-    .animate-scroll-cue {
-      animation: none !important;
-    }
+    background-color: #b08d4f;
+    color: #f7f3ec;
   }
 }
 
 @layer components {
-  .container-x {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
-  }
-
-  /* One size for every section heading, one for page titles. */
-  .h-section {
-    @apply font-display text-[clamp(2.3rem,5.2vw,4.75rem)] leading-[1.02] tracking-[-0.045em];
-  }
-  .h-page {
-    @apply font-display text-[clamp(2.6rem,6vw,5.5rem)] leading-[1] tracking-[-0.045em];
-  }
-
+  /* Editorial eyebrow label: uppercase, tracked, with a thin rule */
   .eyebrow {
-    @apply font-label text-[11px] font-semibold uppercase tracking-[0.26em];
+    @apply inline-flex items-center gap-3 text-xs font-medium uppercase tracking-editorial text-brass;
   }
-
-  .btn {
-    @apply inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full font-label px-7 py-3.5 text-[12px] font-semibold uppercase tracking-[0.18em] transition-colors duration-300;
-  }
-
-  /* Underline that draws in from the left on hover. */
-  .link-line {
-    @apply relative inline-block;
-  }
-  .link-line::after {
+  .eyebrow::before {
     content: "";
-    @apply absolute -bottom-1 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-out;
-  }
-  .link-line:hover::after,
-  .link-line:focus-visible::after {
-    @apply origin-left scale-x-100;
+    @apply h-px w-8 bg-brass;
   }
 
-  /* Long-form legal text. */
+  /* Large editorial display heading — light weight + tight leading */
+  .display {
+    @apply font-light leading-[1.05] tracking-tight;
+  }
+
+  /* Ghost / outline luxury button */
+  .btn-line {
+    @apply inline-flex items-center justify-center gap-2 border border-current px-8 py-3.5
+           text-xs font-medium uppercase tracking-wide transition-all duration-300
+           ease-editorial hover:bg-ink hover:text-ivory hover:border-ink;
+  }
+
+  /* Solid luxury button */
+  .btn-solid {
+    @apply inline-flex items-center justify-center gap-2 bg-ink px-8 py-3.5 text-xs
+           font-medium uppercase tracking-wide text-ivory transition-all duration-300
+           ease-editorial hover:bg-brass;
+  }
+
+  /* Long-form text on the legal pages */
   .legal h2 {
-    @apply mb-5 mt-16 scroll-mt-28 font-display text-[1.6rem] leading-tight tracking-[-0.02em] text-ink first:mt-0 sm:text-[1.9rem];
+    @apply mb-5 mt-16 scroll-mt-28 text-2xl font-light leading-tight tracking-tight text-ink first:mt-0 sm:text-3xl;
   }
   .legal h3 {
-    @apply mb-3 mt-10 font-label text-[14px] font-semibold uppercase tracking-[0.08em] text-ink;
+    @apply mb-3 mt-10 text-sm font-medium uppercase tracking-wide text-ink;
   }
   .legal p {
-    @apply mb-5 text-[15.5px] leading-[1.85] text-ink/75;
+    @apply mb-5 text-[15px] font-light leading-[1.85] text-ink-soft;
   }
   .legal strong {
-    @apply font-semibold text-ink;
+    @apply font-medium text-ink;
   }
   .legal a {
-    @apply text-ink underline decoration-gold decoration-1 underline-offset-4 transition-colors hover:text-gold-deep;
+    @apply text-ink underline decoration-brass underline-offset-4 transition-colors hover:text-brass-deep;
   }
 }
 

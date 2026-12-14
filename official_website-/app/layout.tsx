@@ -1,37 +1,19 @@
-import type { Metadata, Viewport } from "next";
-import { Manrope, Poppins } from "next/font/google";
+import type { Metadata } from "next";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import { MotionProvider } from "./components/motion";
-import { site } from "./lib/site";
 
-// Poppins for headings and text; Manrope for small labels, buttons and menus.
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  display: "swap",
+  weight: ["300", "400", "500", "600", "700"],
 });
-
-const manrope = Manrope({
-  variable: "--font-label",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const description =
-  "Discover the latest fashion trends, connect with top vendors, and elevate your style with The Fashion District in East Legon, Accra, Ghana.";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: "The Fashion District Ghana | Your Premier Fashion Destination",
-    template: "%s | The Fashion District",
-  },
-  description,
-  keywords: [
+  title: "FashionDistrict Ghana - Your Premier Fashion Destination",
+  description: "Discover the latest fashion trends, connect with top vendors, and elevate your style with FashionDistrict in East Legon, Accra, Ghana.", // Improved description
+  keywords: [ // Added keywords
     "fashion",
     "Ghana",
     "Accra",
@@ -45,53 +27,43 @@ export const metadata: Metadata = {
     "men's fashion",
     "women's fashion",
     "accessories",
+    "beauty",
   ],
-  openGraph: {
-    title: "The Fashion District Ghana",
-    description,
-    url: "/",
-    siteName: site.name,
-    locale: "en_GH",
+  openGraph: { // Open Graph for social media
+    title: "FashionDistrict Ghana",
+    description: "Discover the best of fashion in Ghana.",
+    url: "https://fashiondistrictghana.vercel.app/", 
     type: "website",
     images: [
       {
-        url: "/brand/logo-card.jpg",
-        width: 1080,
-        height: 565,
-        alt: "The Fashion District logo",
+        url: "https://fashiondistrictghana.vercel.app/", // Replace with your Open Graph image
+        width: 1200,
+        height: 630,
+        alt: "FashionDistrict Ghana Logo",
       },
     ],
   },
-  twitter: {
+  twitter: { // Twitter Card
     card: "summary_large_image",
-    title: "The Fashion District Ghana",
-    description,
-    images: ["/brand/logo-card.jpg"],
+    title: "FashionDistrict Ghana",
+    description: "Discover the best of fashion in Ghana.",
+    // Replace with your Twitter Card image
   },
-  robots: { index: true, follow: true },
+  robots: "index, follow", // Control crawling and indexing
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0E0D0B",
-};
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html lang="en" className={`${poppins.variable} ${manrope.variable}`}>
-      <body>
-        <MotionProvider>
-          <a
-            href="#main"
-            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-5 focus:py-3 focus:text-paper"
-          >
-            Skip to content
-          </a>
-          <Header />
-          <main id="main">{children}</main>
-          <Footer />
-        </MotionProvider>
+    <html lang="en">
+      <body className={`${poppins.variable} antialiased`}>
+        <Header />
+        {children}
+        <Footer />
       </body>
     </html>
   );

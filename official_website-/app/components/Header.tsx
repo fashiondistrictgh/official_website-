@@ -1,156 +1,97 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import Logo from "./Logo";
-import { ease, legalNav, mainNav, site } from "../lib/site";
 
 export default function Header() {
-  const pathname = usePathname();
-  const isHome = pathname === "/";
+  const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const onHome = usePathname() === "/";
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => setOpen(false), [pathname]);
-
-  useEffect(() => {
-    document.documentElement.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
-
-  // Transparent over the home hero, solid ivory everywhere else.
-  const solid = !isHome || scrolled;
-  const light = open || !solid;
+  // Away from the home page there is no dark photo behind the bar, so keep it solid.
+  const solid = scrolled || isOpen || !onHome;
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-500 ${
-        solid && !open
-          ? "bg-paper/85 shadow-[0_1px_0_rgba(14,13,11,0.08)] backdrop-blur-md"
+      className={`fixed top-0 z-50 w-full transition-all duration-500 ease-editorial ${
+        solid
+          ? "bg-ink/95 backdrop-blur-md shadow-[0_1px_0_rgba(0,0,0,0.25)]"
           : "bg-transparent"
       }`}
     >
-      <div className="container-x flex h-[72px] items-center justify-between lg:h-[84px]">
-        <Logo light={light} />
+      <div className="mx-auto flex max-w-content items-center justify-between px-6 py-4 lg:px-10 lg:py-5">
+        {/* Logo */}
+        <Link href="/" aria-label="The Fashion District — home" className="flex items-center">
+          <Image
+            width={100}
+            height={50}
+            src="/tfdlogo.png"
+            alt="The Fashion District"
+            priority
+            className="h-10 w-auto brightness-0 invert transition-all duration-500 lg:h-14"
+          />
+        </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-10 lg:flex">
-          {mainNav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className={`link-line font-label text-[12px] font-semibold uppercase tracking-[0.2em] transition-colors duration-500 ${
-                light ? "text-paper/80 hover:text-paper" : "text-ink/70 hover:text-ink"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2">
+        {/* Desktop nav */}
+        <nav className="hidden items-center gap-10 md:flex">
+          <Link
+            href="/contact-us"
+            className="text-xs font-medium uppercase tracking-wide text-ivory transition-colors duration-300 hover:text-brass"
+          >
+            Contact Us
+          </Link>
           <Link
             href="/#download-app"
-            className={`btn hidden px-6 py-3 text-[11px] sm:inline-flex ${
-              light
-                ? "border border-paper/40 text-paper hover:border-paper hover:bg-paper hover:text-ink"
-                : "border border-ink text-ink hover:bg-ink hover:text-paper"
-            }`}
+            className="btn-line border-current text-xs text-ivory"
           >
             Get the App
           </Link>
+        </nav>
 
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-controls="mobile-menu"
-            aria-label={open ? "Close menu" : "Open menu"}
-            className={`relative flex h-11 w-11 items-center justify-center lg:hidden ${
-              light ? "text-paper" : "text-ink"
-            }`}
-          >
-            <span
-              className={`absolute h-px w-6 bg-current transition-transform duration-500 ${
-                open ? "rotate-45" : "-translate-y-[4px]"
-              }`}
-            />
-            <span
-              className={`absolute h-px w-6 bg-current transition-transform duration-500 ${
-                open ? "-rotate-45" : "translate-y-[4px]"
-              }`}
-            />
-          </button>
-        </div>
+        {/* Mobile toggle */}
+        <button
+          className="md:hidden text-ivory transition-colors"
+          onClick={() => setIsOpen((v) => !v)}
+          aria-label={isOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isOpen}
+        >
+          {isOpen ? <X size={26} /> : <Menu size={26} />}
+        </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            id="mobile-menu"
-            className="fixed inset-0 -z-10 flex flex-col bg-ink px-5 pb-10 pt-28 text-paper sm:px-8 lg:hidden"
-            initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
-            animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-            exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
-            transition={{ duration: 0.7, ease }}
+      {/* Mobile menu */}
+      <div
+        className={`overflow-hidden border-t border-ivory/10 bg-ink md:hidden transition-[max-height] duration-500 ease-editorial ${
+          isOpen ? "max-h-60" : "max-h-0 border-t-0"
+        }`}
+      >
+        <nav className="flex flex-col gap-1 px-6 py-4">
+          <Link
+            href="/contact-us"
+            className="py-3 text-sm font-medium uppercase tracking-wide text-ivory hover:text-brass"
+            onClick={() => setIsOpen(false)}
           >
-            <nav aria-label="Mobile" className="flex flex-col">
-              {[{ label: "Home", href: "/" }, ...mainNav, { label: "Get the App", href: "/#download-app" }].map(
-                (item, i) => (
-                  <div key={item.href} className="overflow-hidden border-b border-paper/10">
-                    <motion.div
-                      initial={{ y: "100%" }}
-                      animate={{ y: "0%" }}
-                      transition={{ duration: 0.8, ease, delay: 0.15 + i * 0.06 }}
-                    >
-                      <Link
-                        href={item.href}
-                        onClick={() => setOpen(false)}
-                        className="flex items-baseline justify-between py-4 font-display text-[2.4rem] leading-none"
-                      >
-                        {item.label}
-                        <span className="font-label text-[11px] tracking-[0.2em] text-paper/40">
-                          0{i + 1}
-                        </span>
-                      </Link>
-                    </motion.div>
-                  </div>
-                ),
-              )}
-            </nav>
-            <motion.div
-              className="mt-auto space-y-2 text-sm text-paper/60"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
-            >
-              <a href={site.phoneHref} className="block">
-                {site.phoneDisplay}
-              </a>
-              <a href={`mailto:${site.email}`} className="block">
-                {site.email}
-              </a>
-              <div className="flex flex-wrap gap-x-5 pt-4 text-xs text-paper/40">
-                {legalNav.map((l) => (
-                  <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
-                    {l.label}
-                  </Link>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            Contact Us
+          </Link>
+          <Link
+            href="/#download-app"
+            className="py-3 text-sm font-medium uppercase tracking-wide text-brass"
+            onClick={() => setIsOpen(false)}
+          >
+            Get the App
+          </Link>
+        </nav>
+      </div>
     </header>
   );
 }
